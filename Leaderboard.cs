@@ -77,15 +77,45 @@ public class Leaderboard
         return null;
     }
 
-    // ------------------------------------------------------------ Task 4
-    /// <summary>
-    /// Binary search by full name on a list sorted by name.
-    /// </summary>
+
     public Player BinarySearchByName(string name, out int checks)
     {
         checks = 0;
-        return null;   // TODO (Task 4)
+
+        List<Player> sorted = SortByName();
+
+        int left = 0;
+        int right = sorted.Count - 1;
+
+        while (left <= right)
+        {
+            int mid = left + (right - left) / 2;
+
+            checks++;
+
+            int result = string.Compare(
+                sorted[mid].Name,
+                name,
+                StringComparison.OrdinalIgnoreCase
+            );
+
+            if (result == 0)
+            {
+                return sorted[mid];
+            }
+            else if (result < 0)
+            {
+                left = mid + 1;
+            }
+            else
+            {
+                right = mid - 1;
+            }
+        }
+
+        return null;
     }
+
 
     // ------------------------------------------------------------ Task 5
     /// <summary>
