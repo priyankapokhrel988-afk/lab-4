@@ -35,12 +35,12 @@ public class Player : IComparable<Player>
         LastMatch = lastMatch;
     }
 
-    // ------------------------------------------------------------ Task 1
-    /// <summary>
-    /// Default order used by List&lt;Player&gt;.Sort(): by Name, A to Z, ignoring capital letters.
-    /// </summary>
     public int CompareTo(Player other)
     {
-        return 0;   // TODO (Task 1)
+        return string.Compare(
+            Name,
+            other.Name,
+            StringComparison.OrdinalIgnoreCase
+        );
     }
 }
