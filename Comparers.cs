@@ -16,25 +16,44 @@ public class PointsComparer : IComparer<Player>
     }
 }
 
-// ------------------------------------------------------------ Task 2
-/// <summary>
-/// Platinum first, then Gold, Silver, Bronze. Same tier: highest points first, then name A to Z.
-/// </summary>
+
+
+
+// Platinum first, then Gold, Silver, Bronze.
+// Same tier: highest points first, then name A to Z.
 public class TierComparer : IComparer<Player>
 {
     public int Compare(Player a, Player b)
     {
-        return 0;   // TODO (Task 2)
+        int result = Array.IndexOf(Player.TierOrder, a.Tier)
+            .CompareTo(Array.IndexOf(Player.TierOrder, b.Tier));
+
+        if (result != 0)
+            return result;
+
+        result = b.Points.CompareTo(a.Points);
+
+        if (result != 0)
+            return result;
+
+        return string.Compare(a.Name, b.Name,
+            StringComparison.OrdinalIgnoreCase);
     }
 }
 
-/// <summary>
-/// Most recent LastMatch first. Same date: name A to Z.
-/// </summary>
+// Most recent LastMatch first. Same date: name A to Z.
 public class DateComparer : IComparer<Player>
 {
     public int Compare(Player a, Player b)
     {
-        return 0;   // TODO (Task 2)
+        int result = b.LastMatch.CompareTo(a.LastMatch);
+
+        if (result != 0)
+            return result;
+
+        return string.Compare(a.Name, b.Name,
+            StringComparison.OrdinalIgnoreCase);
     }
 }
+
+
