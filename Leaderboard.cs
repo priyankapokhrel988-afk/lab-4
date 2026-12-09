@@ -121,18 +121,41 @@ public class Leaderboard
     /// <summary>
     /// Every player whose name contains the text, ignoring capitals, sorted by name.
     /// </summary>
+    
     public List<Player> SearchByPartialName(string text)
     {
-        return new List<Player>();   // TODO (Task 5)
+        List<Player> result = new List<Player>();
+
+        foreach (Player p in players)
+        {
+            if (p.Name.IndexOf(text, StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                result.Add(p);
+            }
+        }
+
+        result.Sort();
+
+        return result;
     }
 
-    /// <summary>
-    /// Every player whose LastMatch is from 'from' to 'to' (both included), newest first.
-    /// </summary>
     public List<Player> FilterByDateRange(DateTime from, DateTime to)
     {
-        return new List<Player>();   // TODO (Task 5)
+        List<Player> result = new List<Player>();
+
+        foreach (Player p in players)
+        {
+            if (p.LastMatch >= from && p.LastMatch <= to)
+            {
+                result.Add(p);
+            }
+        }
+
+        result.Sort(new DateComparer());
+
+        return result;
     }
+
 
     // ------------------------------------------------------------ Filters (complete)
     public List<Player> FilterByTier(string tier)
@@ -150,12 +173,20 @@ public class Leaderboard
     public List<Player> FilterByPoints(int min, int max)
     {
         List<Player> result = new List<Player>();
+
         foreach (Player p in players)
         {
             if (p.Points >= min && p.Points <= max)
+            {
                 result.Add(p);
+            }
         }
+
         result.Sort(new PointsComparer());
+
         return result;
     }
+
+
+
 }
