@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-
 /// <summary>
 /// Business logic: sorting, ranking and searching. Every method returns a new list,
 /// so the original order (file order) is never changed.
@@ -48,20 +47,24 @@ public class Leaderboard
         copy.Sort(new DateComparer());        // Task 2
         return copy;
     }
-
-    // ------------------------------------------------------------ Task 3
-    /// <summary>
-    /// Gives every player a Rank from the points order. Equal points share a rank (1, 2, 3, 3, 5).
-    /// </summary>
     private void AssignRanks()
     {
-        // TODO (Task 3)
+        List<Player> sortedPlayers = SortByPoints();
+
+        for (int i = 0; i < sortedPlayers.Count; i++)
+        {
+            if (i > 0 && sortedPlayers[i].Points == sortedPlayers[i - 1].Points)
+            {
+                sortedPlayers[i].Rank = sortedPlayers[i - 1].Rank;
+            }
+            else
+            {
+                sortedPlayers[i].Rank = i + 1;
+            }
+        }
     }
 
-    // ------------------------------------------------------------ Searching
-    /// <summary>
-    /// Linear search through the list in file order. Complete.
-    /// </summary>
+
     public Player LinearSearchByName(string name, out int checks)
     {
         checks = 0;
