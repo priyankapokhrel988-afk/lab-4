@@ -186,6 +186,14 @@ public class Leaderboard
 
         return result;
     }
+    public List<Player> SortByWins()
+    {
+        List<Player> sortedPlayers = new List<Player>(players);
+
+        sortedPlayers.Sort(new WinsComparer());
+
+        return sortedPlayers;
+    }
 
 
 

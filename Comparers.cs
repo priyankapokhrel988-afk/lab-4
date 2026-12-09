@@ -54,6 +54,26 @@ public class DateComparer : IComparer<Player>
         return string.Compare(a.Name, b.Name,
             StringComparison.OrdinalIgnoreCase);
     }
+    class WinsComparer : IComparer<Player>
+    {
+        public int Compare(Player x, Player y)
+        {
+            // Highest wins first
+            int result = y.Wins.CompareTo(x.Wins);
+
+            // If wins are equal, compare points (highest first)
+            if (result == 0)
+                result = y.Points.CompareTo(x.Points);
+
+            // If points are also equal, sort by name
+            if (result == 0)
+                result = string.Compare(
+                    x.Name, y.Name,
+                    StringComparison.OrdinalIgnoreCase);
+
+            return result;
+        }
+    }
 }
 
 
